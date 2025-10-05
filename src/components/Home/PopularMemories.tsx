@@ -1,0 +1,49 @@
+// src/components/Home/PopularMemories.tsx
+
+"use client";
+import React from "react";
+import FeedCapsuleCard from "./FeedCapsuleCard";
+import { CapsuleType } from "@/utils/capsuleUtils";
+
+interface PopularMemoriesProps {
+  popularCapsules: CapsuleType[];
+  onBookmark: (capsule: CapsuleType) => void; // เปลี่ยนจาก id -> capsule
+  onShare: (capsule: CapsuleType) => void;
+}
+
+const PopularMemories: React.FC<PopularMemoriesProps> = ({
+  popularCapsules,
+  onBookmark,
+  onShare,
+}) => {
+  return (
+    <section className="w-full">
+      <h2 className="text-3xl font-bold mb-4 text-gray-900">
+        Popular Memories
+      </h2>
+      <div className="flex gap-6 py-4 px-2 overflow-x-auto scrollbar-hide">
+        {popularCapsules.map((c) => (
+          <FeedCapsuleCard
+            key={c.id}
+            capsule={c}
+            onBookmark={() => onBookmark(c)}
+            onShare={onShare}
+            size="small"
+          />
+        ))}
+      </div>
+
+      <style jsx>{`
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+    </section>
+  );
+};
+
+export default PopularMemories;

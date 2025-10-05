@@ -1,0 +1,72 @@
+/* src/components/Profile/Timeline.module.css*/
+
+.timeline-container {
+  position: relative;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.timeline-line {
+  position: relative;
+  height: 2px;
+  background-color: theme-color-gray-300;
+  margin: 2rem 0;
+}
+
+.year-label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.dot {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: #3b82f6; /* blue-500 */
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: transform 0.2s;
+}
+
+.dot:hover {
+  transform: translateX(-50%) scale(1.2);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+}
+
+.modal-content {
+  background-color: #fff;
+  color: #111827; /* gray-900 */
+  border-radius: 0.5rem;
+  max-width: 24rem;
+  width: 100%;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.modal-content.dark {
+  background-color: #1f2937; /* gray-900 */
+  color: #f9fafb; /* gray-50 */
+}
+
+.modal-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  cursor: pointer;
+}
+
+.modal-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
